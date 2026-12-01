@@ -1,16 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Each</title>
+  <title>JavaScript forEach()</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      color: #2563eb;
+    }
+
+    pre {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    #output {
+      color: #15803d;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
-    <div class="box">
-        <h1>ForEach</h1>
-    </div>
-    <script src="foreach.js"></script>
 
-    
+  <h1>JavaScript Array forEach()</h1>
+
+  <p>
+    The <b>forEach()</b> method runs a function once for each element in an array.
+  </p>
+
+  <h2>Example</h2>
+
+  <pre>
+const fruits = ["Apple", "Mango", "Banana"];
+
+fruits.forEach(function(fruit) {
+  console.log(fruit);
+});
+  </pre>
+
+  <h2>Output</h2>
+  <div id="output"></div>
+
+  <script>
+    const fruits = ["Apple", "Mango", "Banana"];
+    const output = document.getElementById("output");
+
+    fruits.forEach(function(fruit) {
+      output.innerHTML += fruit + "&lt;br&gt;";
+    });
+  </script>
+  <script src="foreach.js"></script>
+
 </body>
 </html>
