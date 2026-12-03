@@ -1,0 +1,22 @@
+.heading{
+    length:30px;
+    width:200px;
+    background-color:rgb(120, 70, 113);
+    color:rgb(28, 15, 17);
+    border: black 2px solid;
+    border-radius: 10px;
+    text-align: center;
+    margin: 0 auto;
+  
+    
+}
+.para{
+    length:30px;
+    width:800px;
+    background-color:rgb(120, 70, 113);
+    color:rgb(28, 15, 17);
+    border: black 2px solid;
+    border-radius: 10px;
+    text-align: center;
+    margin: 0 auto;
+}
