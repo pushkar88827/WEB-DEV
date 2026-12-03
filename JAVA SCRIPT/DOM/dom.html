@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM Practice Playground</title>
+  <link rel="stylesheet" href="dom.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home">DOM Playground</a>
+    <nav aria-label="Main navigation">
+      <a href="#profile">Profile</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+    <button class="theme-button" type="button">Switch theme</button>
+  </header>
+
+  <main id="home" class="page-layout">
+    <section class="welcome card">
+      <p class="eyebrow">LEARN BY CHANGING THINGS</p>
+      <h1>DOM Practice Playground</h1>
+      <p class="intro">A starter page for practicing how JavaScript finds and changes HTML elements.</p>
+      <button class="primary-button" type="button">Click me</button>
+      <p class="message" aria-live="polite">Your button message will appear here.</p>
+    </section>
+
+    <section id="profile" class="card profile-card">
+      <div class="avatar" aria-hidden="true">JD</div>
+      <div>
+        <p class="eyebrow">PROFILE CARD</p>
+        <h2 class="profile-name">Jamie Doe</h2>
+        <p class="profile-bio">Curious learner practicing HTML, CSS, and JavaScript.</p>
+        <button class="outline-button" type="button">Edit profile</button>
+      </div>
+    </section>
+
+    <section id="tasks" class="card task-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A LITTLE CHECKLIST</p>
+          <h2>Practice tasks</h2>
+        </div>
+        <span class="count-badge">3 tasks</span>
+      </div>
+      <ul class="task-list">
+        <li class="task-item"><span class="task-dot"></span><span>Find an element by its ID</span><button class="remove-button" type="button" aria-label="Remove task">×</button></li>
+        <li class="task-item"><span class="task-dot"></span><span>Change some text</span><button class="remove-button" type="button" aria-label="Remove task">×</button></li>
+        <li class="task-item"><span class="task-dot"></span><span>Toggle a CSS class</span><button class="remove-button" type="button" aria-label="Remove task">×</button></li>
+      </ul>
+      <form class="add-task-form">
+        <label class="sr-only" for="new-task">New task</label>
+        <input id="new-task" type="text" placeholder="Type a new task...">
+        <button class="primary-button" type="submit">Add</button>
+      </form>
+    </section>
+
+    <section id="gallery" class="card color-card">
+      <p class="eyebrow">TRY SELECTING THESE</p>
+      <h2>Color tiles</h2>
+      <div class="tile-grid">
+        <button class="color-tile tile-coral" type="button">Coral</button>
+        <button class="color-tile tile-blue" type="button">Blue</button>
+        <button class="color-tile tile-green" type="button">Green</button>
+        <button class="color-tile tile-yellow" type="button">Yellow</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Made for experimenting. Change anything you like.</footer>
+</body>
+</html>
