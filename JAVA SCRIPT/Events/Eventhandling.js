@@ -6,3 +6,8 @@ btn1.onclick = () => {
     a++;
     console.log(a);
 };
+
+let box = document.querySelector(".div");
+box.onmouseover = () =>{
+    console.log("Mouse is over the box");
+};
