@@ -1,12 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Listners </title>
-    <link rel="stylesheet" href="eventlistner.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Event Listeners</title>
+  <link rel="stylesheet" href="eventlistner.css">
 </head>
 <body>
-    <script src="eventlistner.js"></script>
+  <main class="container">
+    <h1>JavaScript Event Listeners</h1>
+
+    <section class="card">
+      <h2>Event listener kya hota hai?</h2>
+      <p>
+        Event listener browser ko batata hai ki kisi event ka wait kare,
+        jaise click, typing, ya mouse move. Event hone par diya gaya
+        JavaScript function chalta hai.
+      </p>
+      <pre><code>element.addEventListener("click", function(event) {
+  // event hone par yeh code chalega
+});</code></pre>
+      <p>
+        <code>event</code> object mein event ki details hoti hain.
+        Jaise <code>event.type</code> event ka naam batata hai.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Common event types</h2>
+      <ul>
+        <li><code>click</code> — element par click</li>
+        <li><code>dblclick</code> — double click</li>
+        <li><code>mouseover</code> — mouse element ke upar aaye</li>
+        <li><code>mouseout</code> — mouse element se bahar jaye</li>
+        <li><code>keydown</code> — keyboard key press ho</li>
+        <li><code>input</code> — input field ka text badle</li>
+        <li><code>submit</code> — form submit ho</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>1. Click event</h2>
+      <button id="clickButton">Mujhe click karo</button>
+      <p id="clickResult" class="result">Button abhi click nahi hua.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Mouse events</h2>
+      <div id="hoverBox" class="hover-box">Mouse ko yahan lao</div>
+      <p id="mouseResult" class="result">Mouse box ke bahar hai.</p>
+    </section>
+
+    <section class="card">
+      <h2>3. Input aur keyboard events</h2>
+      <label for="nameInput">Apna naam likho:</label>
+      <input id="nameInput" type="text" placeholder="Yahan type karo">
+      <p id="inputResult" class="result">Aapne abhi kuch nahi likha.</p>
+      <p id="keyResult" class="result">Aakhri key: koi key press nahi hui.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Form submit event</h2>
+      <form id="demoForm">
+        <label for="emailInput">Email:</label>
+        <input id="emailInput" type="email" placeholder="name@example.com" required>
+        <button type="submit">Submit</button>
+      </form>
+      <p id="formResult" class="result">Form abhi submit nahi hua.</p>
+    </section>
+
+    <section class="card">
+      <h2>Event object</h2>
+      <p>
+        Event handler ko browser event object deta hai. Is demo mein
+        <code>event.type</code> event ka type aur
+        <code>event.target</code> event shuru hone wala element batata hai.
+        Details dekhne ke liye browser console kholkar button click karo.
+      </p>
+    </section>
+  </main>
+
+  <script src="eventlistner.js"></script>
 </body>
 </html>
