@@ -1,0 +1,55 @@
+/* style.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #263238;
+  background: #f4f7fb;
+}
+
+body > div {
+  margin-bottom: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+}
+
+h1,
+h2 {
+  margin-top: 0;
+  color: #1769aa;
+}
+
+h1 {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ol {
+  margin-bottom: 0;
+  padding-left: 24px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+li::marker {
+  color: #1769aa;
+  font-weight: bold;
+}
