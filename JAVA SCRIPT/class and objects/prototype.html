@@ -1,15 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prototype</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly explanation of JavaScript objects and prototypes.">
+  <title>JavaScript Prototypes — A Beginner's Guide</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #58647a;
+      --paper: #f4f7fb;
+      --card: #fff;
+      --blue: #3158d5;
+      --line: #e0e7f1;
+      --code: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .hero {
+      padding: 64px 24px 58px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, #7189f3 0, transparent 30%),
+        linear-gradient(125deg, #172554, #3158d5 70%, #4f46e5);
+    }
+
+    .hero-inner,
+    main {
+      width: min(900px, 100% - 40px);
+      margin: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #c7d2fe;
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p:last-child {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: #e0e7ff;
+      font-size: 1.08rem;
+    }
+
+    main {
+      padding: 34px 0 70px;
+    }
+
+    section,
+    .callout {
+      margin: 18px 0;
+      padding: 25px 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: 0 8px 28px #192a4a0a;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    strong {
+      color: var(--ink);
+    }
+
+    code {
+      padding: 0.14em 0.4em;
+      border-radius: 5px;
+      background: #eef2ff;
+      color: #293da8;
+      font: 0.92em ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 14px 0;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--code);
+      color: #e5e7eb;
+      font: 0.9rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    pre code {
+      padding: 0;
+      background: none;
+      color: inherit;
+    }
+
+    .callout {
+      border-color: #c7d2fe;
+      background: #eef2ff;
+    }
+
+    .callout p {
+      color: #34416e;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      padding: 16px;
+      border-radius: 12px;
+      background: #f5f7ff;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--blue);
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    #demo-output {
+      min-height: 48px;
+      padding: 12px 15px;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    footer {
+      padding: 20px;
+      color: #788398;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 650px) {
+      .hero {
+        padding: 48px 20px;
+      }
+
+      .hero-inner,
+      main {
+        width: min(100% - 28px, 900px);
+      }
+
+      section,
+      .callout {
+        padding: 20px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Prototype In JS </h1>
-    <p>A java script object in an entity that had a state and behaviour(properties and methods)</p>
-    <p>Js objects have a special property called prototype</p>
-    <p>We can set prototype using __proto__</p>
-    <script src="proyotype.js"></script>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">JavaScript fundamentals</p>
+      <h1>Understanding Prototypes</h1>
+      <p>
+        How can one object use a method that was defined on another object?
+        JavaScript prototypes make that possible.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Objects hold data and behavior</h2>
+      <p>
+        A JavaScript object groups related information together. Its
+        <strong>properties</strong> store values (its state), while its
+        <strong>methods</strong> are functions that describe behavior.
+      </p>
+
+      <pre><code>const student = {
+  name: "Pushkar",       // property: data
+  marks: 90,             // property: data
+  printMarks() {         // method: behavior
+    console.log(this.marks);
+  }
+};
+
+student.printMarks(); // 90</code></pre>
+
+      <p>
+        Inside <code>printMarks</code>, <code>this</code> refers to the object
+        before the dot—in this call, <code>student</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. What is a prototype?</h2>
+      <p>
+        Every ordinary JavaScript object can have another object linked to it.
+        That linked object is its <strong>prototype</strong>. If JavaScript
+        cannot find a property on the object itself, it checks the prototype,
+        then that object's prototype, and continues up the chain.
+      </p>
+      <p>
+        This lookup is why an object can use shared behavior without storing a
+        separate copy of every method.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Give an employee object a shared method</h2>
+      <p>
+        Here, <code>employee</code> provides <code>calcTax</code>. The
+        <code>karanarjun</code> object has its own <code>salary</code>, and its
+        prototype points to <code>employee</code>.
+      </p>
+
+      <pre><code>const employee = {
+  calcTax() {
+    console.log("Tax rate is 10%");
+  }
+};
+
+const karanarjun = {
+  salary: 50000
+};
+
+Object.setPrototypeOf(karanarjun, employee);
+
+karanarjun.calcTax(); // Tax rate is 10%</code></pre>
+
+      <div class="steps">
+        <div class="step">
+          <b>1 · Check the object</b>
+          <p>JavaScript looks for <code>calcTax</code> on <code>karanarjun</code>.</p>
+        </div>
+        <div class="step">
+          <b>2 · Follow the link</b>
+          <p>It is not an own property, so JavaScript checks the prototype: <code>employee</code>.</p>
+        </div>
+        <div class="step">
+          <b>3 · Call the method</b>
+          <p>It finds the function there and runs it. In the call, <code>this</code> refers to <code>karanarjun</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="callout">
+      <h2>Why might <code>calcTax</code> be missing in the console?</h2>
+      <p>
+        It is inherited, so it may not show among the object's own properties.
+        Also, the HTML must load the right JavaScript file, and both objects and
+        the prototype assignment must run before you call the method.
+      </p>
+      <p>
+        Check the browser console with <code>karanarjun.calcTax()</code>. To
+        inspect the prototype, use <code>Object.getPrototypeOf(karanarjun)</code>.
+        To check whether it is an own property, use
+        <code>Object.hasOwn(karanarjun, "calcTax")</code>—that returns
+        <code>false</code> here.
+      </p>
+    </aside>
+
+    <section>
+      <h2>4. Try the live example</h2>
+      <p>
+        The JavaScript file linked below creates the objects and runs the
+        inherited method. Its output appears here and in the browser console.
+      </p>
+      <p id="demo-output" aria-live="polite">Loading example…</p>
+    </section>
+
+    <section>
+      <h2>5. An object's own method takes precedence</h2>
+      <p>
+        What happens if <code>karanarjun</code> also defines its own
+        <code>calcTax</code>? JavaScript checks the object first. It finds the
+        object's method and calls it, so the inherited method on
+        <code>employee</code> is not used for this call.
+      </p>
+
+      <pre><code>const employee = {
+  calcTax() {
+    console.log("Tax rate is 10%");
+  }
+};
+
+const karanarjun = {
+  salary: 50000,
+  calcTax() {
+    console.log("Tax rate is 20%");
+  }
+};
+
+karanarjun.__proto__ = employee;
+karanarjun.calcTax(); // Tax rate is 20%</code></pre>
+
+      <p>
+        This is often called <strong>shadowing</strong>: the object's own
+        property has the same name as an inherited property, and it takes
+        precedence during lookup. The prototype link is still there; if you
+        explicitly call <code>employee.calcTax()</code>, it prints the 10%
+        message.
+      </p>
+      <p>
+        For new code, prefer
+        <code>Object.setPrototypeOf(karanarjun, employee)</code> over assigning
+        to <code>__proto__</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>One important distinction</h2>
+      <p>
+        <code>const</code> prevents reassigning a variable to a different object.
+        It does not freeze the object: properties and its prototype can still
+        be changed. In modern code,
+        <code>Object.setPrototypeOf(object, prototype)</code> makes the link
+        explicit. The <code>__proto__</code> property is a legacy accessor; you
+        may see it in older teaching examples, but prefer
+        <code>Object.setPrototypeOf</code> or object creation APIs in new code.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Keep experimenting: inspect the object, its prototype, and the result of
+    property lookup.
+  </footer>
+
+  <script src="prototype.js"></script>
 </body>
 </html>
