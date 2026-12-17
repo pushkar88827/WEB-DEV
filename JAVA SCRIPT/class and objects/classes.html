@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beginner-friendly introduction to JavaScript classes.">
+  <title>JavaScript Classes — A Beginner's Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #58647a;
+      --paper: #f4f7fb;
+      --card: #fff;
+      --blue: #3158d5;
+      --line: #e0e7f1;
+      --code: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .hero {
+      padding: 64px 24px 58px;
+      color: white;
+      background: radial-gradient(circle at 85% 20%, #71c9f3 0, transparent 30%), linear-gradient(125deg, #102b43, #087e8b 70%, #3158d5);
+    }
+    .hero-inner, main { width: min(900px, 100% - 40px); margin: auto; }
+    .eyebrow { margin: 0 0 8px; color: #c6f3f1; font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.12; letter-spacing: -.04em; }
+    .hero p:last-child { max-width: 650px; margin: 18px 0 0; color: #d9f4f4; font-size: 1.08rem; }
+    main { padding: 34px 0 70px; }
+    section, .callout { margin: 18px 0; padding: 25px 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 8px 28px #192a4a0a; }
+    h2 { margin: 0 0 10px; font-size: 1.45rem; line-height: 1.3; }
+    p { margin: 10px 0; color: var(--muted); }
+    strong { color: var(--ink); }
+    code { padding: .14em .4em; border-radius: 5px; background: #eef2ff; color: #293da8; font: .92em ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre { overflow-x: auto; margin: 14px 0; padding: 18px 20px; border-radius: 12px; background: var(--code); color: #e5e7eb; font: .9rem/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre code { padding: 0; background: none; color: inherit; }
+    .callout { border-color: #a5f3fc; background: #ecfeff; }
+    .callout p { color: #315267; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .step { padding: 16px; border-radius: 12px; background: #f0fdfa; }
+    .step b { display: block; margin-bottom: 5px; color: #087e8b; }
+    .step p { margin: 0; font-size: .94rem; }
+    #demo-output { min-height: 48px; padding: 12px 15px; border: 1px solid #bbf7d0; border-radius: 10px; background: #f0fdf4; color: #166534; }
+    footer { padding: 20px; color: #788398; text-align: center; font-size: .88rem; }
+    @media (max-width: 650px) { .hero { padding: 48px 20px; } .hero-inner, main { width: min(100% - 28px, 900px); } section, .callout { padding: 20px; } .steps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">JavaScript fundamentals</p>
+      <h1>Classes in JavaScript</h1>
+      <p>A class is a reusable blueprint for creating objects with related data and behavior.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. What is a class?</h2>
+      <p>A class describes the properties and methods that objects created from it can have. The objects are called <strong>instances</strong> of the class.</p>
+      <p>For example, a <code>Student</code> class can describe the data and actions shared by student objects. Each student can have a different name and marks while using the same method.</p>
+    </section>
+
+    <section>
+      <h2>2. Define a class and create objects</h2>
+      <p>The <code>class</code> keyword defines a class. Its <code>constructor</code> runs when you create an instance with <code>new</code>. Constructor parameters let you provide each object's starting values.</p>
+      <pre><code>class Student {
+  constructor(name, marks) {
+    this.name = name;
+    this.marks = marks;
+  }
+
+  printMarks() {
+    console.log(`${this.name} scored ${this.marks}`);
+  }
+}
+
+const pushkar = new Student("Pushkar", 90);
+const riya = new Student("Riya", 95);
+
+pushkar.printMarks(); // Pushkar scored 90
+riya.printMarks();    // Riya scored 95</code></pre>
+      <div class="steps">
+        <div class="step"><b>Class</b><p><code>Student</code> describes what student instances contain and can do.</p></div>
+        <div class="step"><b>Constructor</b><p><code>constructor(name, marks)</code> initializes each new instance.</p></div>
+        <div class="step"><b>Instance</b><p><code>pushkar</code> and <code>riya</code> are separate objects made with <code>new Student(...)</code>.</p></div>
+      </div>
+    </section>
+
+    <aside class="callout">
+      <h2>What does <code>this</code> mean here?</h2>
+      <p>Inside the constructor, <code>this</code> refers to the new object being created. In <code>pushkar.printMarks()</code>, <code>this</code> refers to <code>pushkar</code>, so the method reads that instance's <code>name</code> and <code>marks</code>.</p>
+    </aside>
+
+    <section>
+      <h2>3. Properties and methods</h2>
+      <p><strong>Properties</strong> store an instance's data, such as <code>name</code> and <code>marks</code>. <strong>Methods</strong> are functions written in the class that describe behavior, such as <code>printMarks()</code>.</p>
+      <p>Methods are shared through the class's prototype, rather than copied as a new function onto every instance.</p>
+    </section>
+
+    <section>
+      <h2>4. Try it in the browser</h2>
+      <p>This page creates two student instances and calls their shared method. The output appears here and in the browser console.</p>
+      <div id="demo-output" aria-live="polite">Loading example…</div>
+    </section>
+
+    <section>
+      <h2>5. A class can have its own methods</h2>
+      <p>Methods can use the instance's properties, update them, or calculate a result. For example, this method checks whether a student passed:</p>
+      <pre><code>class Student {
+  constructor(name, marks) {
+    this.name = name;
+    this.marks = marks;
+  }
+
+  hasPassed() {
+    return this.marks >= 40;
+  }
+}
+
+const pushkar = new Student("Pushkar", 90);
+console.log(pushkar.hasPassed()); // true</code></pre>
+    </section>
+
+    <section>
+      <h2>Key idea</h2>
+      <p>A class is a convenient way to define a family of similar objects. Each instance keeps its own property values, while instances can share the methods defined by the class.</p>
+    </section>
+  </main>
+
+  <footer>Define a class once, then create as many independent instances as your program needs.</footer>
+
+ 
+      <script src="class.js"></script>
+</body>
+</html>
