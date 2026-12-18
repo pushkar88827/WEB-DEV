@@ -1,4 +1,8 @@
 class Car {
+  constructor(brand){
+    console.log("Creting new objects");
+    this.brand = brand;
+  }
   start() {
     console.log("Start");
   }
@@ -16,6 +20,6 @@ const myCar = new Car();
 
 
 
-let fortuner = new Car();
-fortuner.setBrand("toyota");
+let fortuner = new Car("fortuner"); // constructor
+// fortuner.setBrand("toyota");
 let inova = new Car();

@@ -132,6 +132,31 @@ console.log(pushkar.hasPassed()); // true</code></pre>
       <h2>Key idea</h2>
       <p>A class is a convenient way to define a family of similar objects. Each instance keeps its own property values, while instances can share the methods defined by the class.</p>
     </section>
+    
+
+    <section>
+      <h2>How does the constructor work?</h2>
+      <p>The <code>constructor</code> is a special method that runs when you create an instance with <code>new</code>. It can set the starting values of the new object.</p>
+      <pre><code>class Student {
+  constructor(name, marks) {
+    this.name = name;
+    this.marks = marks;
+  }
+}
+
+const pushkar = new Student("Pushkar", 90);
+console.log(pushkar.name);  // Pushkar
+console.log(pushkar.marks); // 90</code></pre>
+      <p>In this example, <code>name</code> and <code>marks</code> receive the values passed to <code>new Student("Pushkar", 90)</code>. The assignments store those values on the new object using <code>this</code>.</p>
+      <div class="steps">
+        <div class="step"><b>1 · Create</b><p><code>new Student(...)</code> starts creating a new instance.</p></div>
+        <div class="step"><b>2 · Receive</b><p>The constructor receives <code>"Pushkar"</code> and <code>90</code> as its parameters.</p></div>
+        <div class="step"><b>3 · Store</b><p><code>this.name</code> and <code>this.marks</code> become properties of that instance.</p></div>
+      </div>
+      <p>If you omit the constructor, JavaScript provides a default one. Write your own when you need to initialize the instance.</p>
+    </section>
+
+    <aside class="callout">
   </main>
 
   <footer>Define a class once, then create as many independent instances as your program needs.</footer>
