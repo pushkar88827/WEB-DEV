@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance in JavaScript</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #0891b2);
+            color: white;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            margin: 0;
+        }
+
+        header p {
+            color: #dbeafe;
+            max-width: 700px;
+            margin: 12px auto 0;
+        }
+
+        main {
+            width: min(900px, 92%);
+            margin: 30px auto;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border: 1px solid #dbe3ef;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        h3 {
+            color: #0f766e;
+        }
+
+        p, li {
+            color: #475569;
+        }
+
+        code {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 3px 6px;
+            border-radius: 5px;
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note {
+            background: #ecfeff;
+            border-left: 5px solid #0891b2;
+            padding: 15px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .warning {
+            background: #fff7ed;
+            border-left: 5px solid #ea580c;
+            padding: 15px 18px;
+            border-radius: 8px;
+        }
+
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .parent, .child {
+            width: min(300px, 100%);
+            padding: 18px;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .parent {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 2px solid #60a5fa;
+        }
+
+        .child {
+            background: #ccfbf1;
+            color: #115e59;
+            border: 2px solid #2dd4bf;
+        }
+
+        .arrow {
+            font-size: 24px;
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 10px;
+        }
+
+        .card strong {
+            color: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1e293b;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 18px;
+            }
+
+            pre {
+                font-size: 13px;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Inheritance in JavaScript</h1>
+        <p>
+            Learn how a child class can reuse properties and methods
+            from a parent class.
+        </p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>1. What is Inheritance?</h2>
+
+            <p>
+                Inheritance is a feature of JavaScript that allows a child
+                class to inherit properties and methods from a parent class.
+            </p>
+
+            <p>
+                It helps us reuse code and organize related classes.
+            </p>
+
+            <div class="diagram">
+                <div class="parent">
+                    Parent Class<br>
+                    Properties and Methods
+                </div>
+
+                <div class="arrow">↓ extends</div>
+
+                <div class="child">
+                    Child Class<br>
+                    Inherited and Own Methods
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Parent class</strong> is also called the base class
+                or superclass.
+
+                <br>
+
+                <strong>Child class</strong> is also called the derived
+                class or subclass.
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Basic Syntax of Inheritance</h2>
+
+            <p>
+                The <code>extends</code> keyword connects a child class
+                to a parent class.
+            </p>
+
+            <pre><code>class Parent {
+    greet() {
+        console.log("Hello from Parent");
+    }
+}
+
+class Child extends Parent {
+}
+
+const child = new Child();
+
+child.greet();
+
+// Output
+// Hello from Parent</code></pre>
+
+            <div class="note">
+                The <code>Child</code> class can use the
+                <code>greet()</code> method because it extends
+                the <code>Parent</code> class.
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Inheritance with Constructor</h2>
+
+            <p>
+                A constructor initializes the properties of a new object.
+                In a child class, <code>super()</code> calls the parent
+                constructor.
+            </p>
+
+            <pre><code>class Person {
+    constructor(name) {
+        this.name = name;
+    }
+
+    showName() {
+        console.log(this.name);
+    }
+}
+
+class Student extends Person {
+    constructor(name, marks) {
+        super(name);
+        this.marks = marks;
+    }
+
+    showMarks() {
+        console.log(this.marks);
+    }
+}
+
+const pushkar = new Student("Pushkar", 90);
+
+pushkar.showName();  // Pushkar
+pushkar.showMarks(); // 90</code></pre>
+
+            <div class="cards">
+                <div class="card">
+                    <strong>constructor()</strong>
+                    <p>Initializes the new object.</p>
+                </div>
+
+                <div class="card">
+                    <strong>super(name)</strong>
+                    <p>Calls the parent constructor with name.</p>
+                </div>
+
+                <div class="card">
+                    <strong>this.marks</strong>
+                    <p>Stores marks on the new student object.</p>
+                </div>
+            </div>
+
+            <div class="warning">
+                In a child constructor, call <code>super()</code>
+                before using <code>this</code>.
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Method Overriding</h2>
+
+            <p>
+                When a parent class and a child class define a method
+                with the same name, the child's method is used when
+                called on a child instance.
+            </p>
+
+            <pre><code>class Parent {
+    greet() {
+        console.log("Hello from Parent");
+    }
+}
+
+class Child extends Parent {
+    greet() {
+        console.log("Hello from Child");
+    }
+}
+
+const child = new Child();
+
+child.greet();
+
+// Output
+// Hello from Child</code></pre>
+
+            <div class="note">
+                This is called <strong>Method Overriding</strong>.
+                JavaScript finds the child's method first.
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Using super to Call a Parent Method</h2>
+
+            <p>
+                The <code>super</code> keyword can also be used to call
+                a method defined in the parent class.
+            </p>
+
+            <pre><code>class Parent {
+    greet() {
+        console.log("Hello from Parent");
+    }
+}
+
+class Child extends Parent {
+    greet() {
+        super.greet();
+        console.log("Hello from Child");
+    }
+}
+
+const child = new Child();
+
+child.greet();
+
+// Output
+// Hello from Parent
+// Hello from Child</code></pre>
+        </section>
+
+        <section>
+            <h2>6. Important Keywords</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <strong>class</strong>
+                    <p>Defines a class.</p>
+                </div>
+
+                <div class="card">
+                    <strong>extends</strong>
+                    <p>Connects a child class to a parent class.</p>
+                </div>
+
+                <div class="card">
+                    <strong>constructor</strong>
+                    <p>Initializes a new instance.</p>
+                </div>
+
+                <div class="card">
+                    <strong>super()</strong>
+                    <p>Calls the parent constructor.</p>
+                </div>
+
+                <div class="card">
+                    <strong>this</strong>
+                    <p>Refers to the current object in these examples.</p>
+                </div>
+
+                <div class="card">
+                    <strong>new</strong>
+                    <p>Creates an instance of a class.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>7. Real Example</h2>
+
+            <p>
+                A car is a type of vehicle. The Car class can inherit
+                the start method from the Vehicle class.
+            </p>
+
+            <pre><code>class Vehicle {
+    constructor(brand) {
+        this.brand = brand;
+    }
+
+    start() {
+        console.log(this.brand + " started");
+    }
+}
+
+class Car extends Vehicle {
+    constructor(brand, model) {
+        super(brand);
+        this.model = model;
+    }
+
+    showModel() {
+        console.log(this.model);
+    }
+}
+
+const car = new Car("Tata", "Nexon");
+
+car.start();     // Tata started
+car.showModel(); // Nexon</code></pre>
+        </section>
+
+        <section>
+            <h2>8. Quick Revision</h2>
+
+            <ul>
+                <li>Inheritance allows classes to reuse code.</li>
+                <li><code>extends</code> establishes inheritance.</li>
+                <li><code>super()</code> calls the parent constructor.</li>
+                <li><code>super.method()</code> calls a parent method.</li>
+                <li>Method overriding lets a child provide its own method.</li>
+                <li>JavaScript classes use prototypes for instance method inheritance.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        JavaScript Fundamentals — Inheritance
+    </footer>
+
+    <script src="inheritence.js"></script>
+
+</body>
+</html>
