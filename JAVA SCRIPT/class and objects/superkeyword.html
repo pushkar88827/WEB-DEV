@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Keyword in JavaScript</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+    header { padding: 55px 20px; text-align: center; color: white; background: linear-gradient(135deg, #1e3a8a, #2563eb, #0891b2); }
+    header h1 { margin: 0; font-size: clamp(32px, 6vw, 52px); }
+    header p { color: #dbeafe; max-width: 680px; margin: 12px auto 0; }
+    main { width: min(900px, 92%); margin: 30px auto; }
+    section { background: white; padding: 25px; margin-bottom: 22px; border: 1px solid #dbe3ef; border-radius: 16px; box-shadow: 0 5px 18px #0000000f; }
+    h2 { color: #1d4ed8; margin: 0 0 10px; font-size: 24px; }
+    p, li { color: #475569; }
+    code { padding: 3px 6px; background: #e0e7ff; color: #3730a3; border-radius: 5px; font-family: Consolas, monospace; }
+    pre { padding: 20px; overflow-x: auto; border-radius: 12px; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+    pre code { padding: 0; background: transparent; color: inherit; }
+    .note, .warning { padding: 15px 18px; border-radius: 8px; margin: 16px 0; }
+    .note { background: #ecfeff; border-left: 5px solid #0891b2; }
+    .warning { background: #fff7ed; border-left: 5px solid #ea580c; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .card { background: #eff6ff; padding: 16px; border-radius: 10px; }
+    .card strong { color: #1d4ed8; }
+    footer { padding: 20px; background: #1e293b; color: white; text-align: center; }
+    @media (max-width: 600px) { section { padding: 18px; } pre { padding: 14px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Super Keyword in JavaScript</h1>
+    <p>Learn how to call a parent constructor and access parent methods from a child class.</p>
+  </header>
+  <main>
+    <section>
+      <h2>1. What is super?</h2>
+      <p>In a class that extends another class, <code>super</code> lets you call the parent constructor or access methods on the parent prototype.</p>
+      <div class="cards">
+        <div class="card"><strong>super(name)</strong><p>Calls the parent constructor from a child constructor.</p></div>
+        <div class="card"><strong>super.greet()</strong><p>Calls the parent method from a child method.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>2. Using super() in a constructor</h2>
+      <p>Pass the values needed by the parent constructor through <code>super()</code>. The parent can then initialize properties on the new object.</p>
+      <pre><code>class Person {
+    constructor(name) {
+        this.name = name;
+    }
+}
+
+class Student extends Person {
+    constructor(name, marks) {
+        super(name);
+        this.marks = marks;
+    }
+}
+
+const student = new Student("Pushkar", 90);
+console.log(student.name);  // Pushkar
+console.log(student.marks); // 90</code></pre>
+      <div class="warning">In a child constructor, call <code>super()</code> before using <code>this</code>.</div>
+    </section>
+    <section>
+      <h2>3. Using super to call a parent method</h2>
+      <p>A child method can call the parent version using <code>super.methodName()</code>.</p>
+      <pre><code>class Parent {
+    greet() {
+        console.log("Hello from Parent");
+    }
+}
+
+class Child extends Parent {
+    greet() {
+        super.greet();
+        console.log("Hello from Child");
+    }
+}
+
+const child = new Child();
+child.greet();
+// Hello from Parent
+// Hello from Child</code></pre>
+      <div class="note">The child overrides <code>greet()</code>. Calling <code>super.greet()</code> runs the parent version on the same child instance.</div>
+    </section>
+    <section>
+      <h2>4. Quick revision</h2>
+      <ul>
+        <li><code>extends</code> connects the child class to the parent class.</li>
+        <li><code>super(...args)</code> calls the parent constructor.</li>
+        <li><code>super.methodName()</code> calls a parent method.</li>
+        <li><code>this</code> refers to the current instance in these examples.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>JavaScript Fundamentals — Super Keyword</footer>
+  <script src="superkeyword.js"></script>
+</body>
+</html>
