@@ -53,6 +53,10 @@
             margin-top: 0;
         }
 
+        h3 {
+            color: #c4b5fd;
+        }
+
         .highlight {
             color: #fbbf24;
             font-weight: bold;
@@ -76,6 +80,10 @@
             font-weight: bold;
         }
 
+        .stack-item:first-child {
+            background: #0284c7;
+        }
+
         pre {
             background: #0f172a;
             color: #86efac;
@@ -84,60 +92,138 @@
             overflow-x: auto;
         }
 
+        code {
+            font-family: Consolas, monospace;
+        }
+
         .note {
             border-left: 4px solid #fbbf24;
-            padding-left: 15px;
+            padding: 10px 15px;
+            background: #273449;
+            border-radius: 5px;
+        }
+
+        .breakpoint {
+            border: 1px solid #f87171;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            background: #1e293b;
+        }
+
+        .breakpoint h2 {
+            color: #f87171;
+        }
+
+        ul, ol {
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .key {
+            background: #334155;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: Consolas, monospace;
+            color: #fbbf24;
         }
 
         footer {
             text-align: center;
             color: #94a3b8;
             font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .card, .breakpoint {
+                padding: 16px;
+            }
         }
     </style>
 </head>
 
 <body>
     <main class="container">
+
         <header>
             <h1>Call Stack</h1>
-            <p class="subtitle">JavaScript Execution Fundamentals</p>
+            <p class="subtitle">
+                JavaScript Execution Fundamentals
+            </p>
         </header>
 
+        <!-- What is Call Stack -->
         <section class="card">
             <h2>What is a Call Stack?</h2>
+
             <p>
                 Call Stack ek data structure hai jo track karta hai
-                ki abhi kaunsa function execute ho raha hai.
+                ki abhi kaunsa function execute ho raha hai aur
+                us function ko kisne call kiya hai.
+            </p>
+
+            <p class="note">
+                Jab function call hota hai, uska stack frame
+                stack mein add hota hai. Function complete hone
+                par uska frame remove ho jata hai.
             </p>
         </section>
 
+        <!-- Call and Stack -->
         <section class="card">
             <h2>Call + Stack</h2>
+
             <p>
-                <span class="highlight">CALL</span> — Kisi function ko call karna.
+                <span class="highlight">CALL</span>
+                — Kisi function ko call karna.
             </p>
+
             <p>
-                <span class="highlight">STACK</span> — Ek data structure
-                jo LIFO (Last In, First Out) follow karta hai.
+                <span class="highlight">STACK</span>
+                — Ek data structure jo LIFO
+                (Last In, First Out) follow karta hai.
             </p>
         </section>
 
+        <!-- LIFO Diagram -->
         <section class="card">
             <h2>How LIFO Works</h2>
+
             <div class="stack">
                 <div class="stack-item">Function C ← Top</div>
                 <div class="stack-item">Function B</div>
                 <div class="stack-item">Function A</div>
             </div>
+
             <p class="note">
                 Jo function sabse last mein stack mein aata hai,
                 woh sabse pehle complete hokar bahar nikalta hai.
             </p>
+
+            <h3>Stack Order</h3>
+
+            <ul>
+                <li>Push: A → B → C</li>
+                <li>Pop: C → B → A</li>
+            </ul>
         </section>
 
+        <!-- JavaScript Example -->
         <section class="card">
             <h2>JavaScript Example</h2>
+
             <pre><code>function first() {
     second();
 }
@@ -148,19 +234,126 @@ function second() {
 
 first();</code></pre>
 
-            <p>Execution order</p>
+            <h3>Execution Order</h3>
+
             <ol>
+                <li><code>first()</code> call hota hai.</li>
                 <li><code>first()</code> stack mein add hota hai.</li>
+                <li><code>second()</code> call hota hai.</li>
                 <li><code>second()</code> stack mein add hota hai.</li>
-                <li>Hello! print hota hai.</li>
+                <li>Hello! console mein print hota hai.</li>
                 <li><code>second()</code> complete hokar remove hota hai.</li>
                 <li><code>first()</code> complete hokar remove hota hai.</li>
             </ol>
+
+            <h3>Output</h3>
+
+            <pre><code>Hello!</code></pre>
         </section>
 
-        <footer>JavaScript Notes • Call Stack</footer>
-    </main>
+        <!-- Breakpoints -->
+        <section class="breakpoint">
+            <h2>🔴 Breakpoints</h2>
 
-    <script src="callstack.js"></script>
+            <p>
+                Breakpoint debugging ke liye use hota hai.
+                Jab debugger kisi breakpoint par pahunchta hai,
+                JavaScript execution pause ho jata hai.
+            </p>
+
+            <p class="note">
+                Breakpoint ki help se hum variables ki values,
+                function calls aur Call Stack ko inspect kar sakte hain.
+            </p>
+
+            <h3>Example</h3>
+
+            <pre><code>function add(a, b) {
+    let sum = a + b; // Breakpoint here
+    console.log(sum);
+}
+
+add(10, 20);</code></pre>
+
+            <p>
+                Agar <code>let sum = a + b;</code> par
+                breakpoint lagate ho, toh execution is line
+                ke execute hone se pehle pause hoga.
+            </p>
+
+            <h3>How to Set a Breakpoint</h3>
+
+            <ol>
+                <li>VS Code mein JavaScript file open karo.</li>
+                <li>Line number ke left side click karo.</li>
+                <li>Red dot breakpoint represent karta hai.</li>
+                <li>Debugger start karo.</li>
+                <li>Execution breakpoint wali line par pause hoga.</li>
+            </ol>
+
+            <h3>Debugging Controls in VS Code</h3>
+
+            <ul>
+                <li>
+                    <span class="key">F5</span>
+                    Continue — Execution resume karo.
+                </li>
+                <li>
+                    <span class="key">F10</span>
+                    Step Over — Current line execute karke aage jao.
+                </li>
+                <li>
+                    <span class="key">F11</span>
+                    Step Into — Called function ke andar jao.
+                </li>
+                <li>
+                    <span class="key">Shift + F11</span>
+                    Step Out — Current function se bahar aao.
+                </li>
+            </ul>
+
+            <h3>debugger Statement</h3>
+
+            <pre><code>function first() {
+    second();
+}
+
+function second() {
+    debugger;
+    console.log("Hello!");
+}
+
+first();</code></pre>
+
+            <p>
+                Browser DevTools open hone par
+                <code>debugger;</code> execution ko pause kar sakta hai.
+            </p>
+
+            <h3>Breakpoint and Call Stack</h3>
+
+            <p>
+                Jab upar wale example mein debugger pause hoga,
+                Call Stack mein <code>second()</code> aur
+                <code>first()</code> jaise function frames dikhenge.
+            </p>
+
+            <div class="stack">
+                <div class="stack-item">second() ← Top</div>
+                <div class="stack-item">first()</div>
+            </div>
+
+            <p class="note">
+                second() currently execute ho raha hai.
+                first() uske complete hone ka wait kar raha hai.
+            </p>
+        </section>
+
+        <footer>
+            JavaScript Notes • Call Stack &amp; Breakpoints
+        </footer>
+        <script src="callstack.js"></script>
+
+    </main>
 </body>
 </html>
