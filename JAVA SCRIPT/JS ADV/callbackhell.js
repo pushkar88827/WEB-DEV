@@ -1,11 +1,28 @@
 h1 = document.querySelector("h1");
 
-function changecolor(color){
-    h1.style.color = color;
+function changecolor(color,delay,nextcolorchange){
+    setTimeout(()=> {
+        h1.style.color = color;
+        nextcolorchange();
+    }, delay);
 }
 
-setTimeout(changecolor("red"),1000);
+changecolor("red",1000,() => {
+    changecolor("orange",1000);
+});
 
-setTimeout(changecolor("orange"),2000);
 
-setTimeout(changecolor("green"),3000);
+
+const p = document.querySelector("p");
+
+function changeColor2(color, time) {
+    setTimeout(() => {
+        p.style.color = color;
+    }, time);
+}
+
+changeColor2("red", 1000);
+changeColor2("yellow", 2000);
+changeColor2("green", 3000);
+
+
