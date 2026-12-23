@@ -1,32 +1,42 @@
-//imagine a database
+// Imagine a database
 
-function savetoDb(data,success,failure){
-    let internetspeed = Math.floor(Math.random()* 10) +1;
-    if(internetspeed > 4){
+function saveToDb(data, success, failure) {
+    let internetSpeed = Math.floor(Math.random() * 10) + 1;
+
+    if (internetSpeed > 4) {
+        console.log("Saved to database:", data);
         success();
-    }
-    else{
+    } else {
         failure();
     }
-    console.log("Saved to database");
 }
 
-savetoDb(
+saveToDb(
     "Apna clg",
     () => {
-        console.log("Success: Your data was saved");
-        savetoDb(
-            "Hello Eorld",
-        ()=>{
-            console.log("Success2: Data2 saved");
-        }, 
-         ()=>{
-            console.log("Failure: Week Connection");
-         }
+        console.log("Success 1: Data saved");
+
+        saveToDb(
+            "Hello World",
+            () => {
+                console.log("Success 2: Data saved");
+
+                saveToDb(
+                    "Hello Pushkar",
+                    () => {
+                        console.log("Success 3: Data saved");
+                    },
+                    () => {
+                        console.log("Failure 3: Weak connection");
+                    }
+                );
+            },
+            () => {
+                console.log("Failure 2: Weak connection");
+            }
         );
     },
     () => {
-        console.log("Failure: Your data was saved");
+        console.log("Failure 1: Data could not be saved");
     }
 );
-

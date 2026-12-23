@@ -3,12 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>promises</title>
+    <title>Promises in JavaScript</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header, footer {
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            color: #7dd3fc;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #c4b5fd;
+        }
+
+        .subtitle, footer {
+            color: #94a3b8;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .note {
+            background: #273449;
+            border-left: 4px solid #fbbf24;
+            padding: 12px 16px;
+            border-radius: 5px;
+        }
+
+        .state {
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .pending {
+            background: #713f12;
+            border-left: 4px solid #facc15;
+        }
+
+        .fulfilled {
+            background: #14532d;
+            border-left: 4px solid #4ade80;
+        }
+
+        .rejected {
+            background: #7f1d1d;
+            border-left: 4px solid #f87171;
+        }
+
+        pre {
+            background: #0f172a;
+            color: #86efac;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Promises In Js</h1>
-    <p>The Promise object represents the eventual completion(or failure) of an asynchronus operation and its resulting value.</p>
-    
+    <main class="container">
+
+        <header>
+            <h1>Promises in JavaScript</h1>
+            <p class="subtitle">
+                Asynchronous JavaScript
+            </p>
+        </header>
+
+        <section class="card">
+            <h2>What is a Promise?</h2>
+
+            <p>
+                A Promise is an object that represents the eventual
+                completion or failure of an asynchronous operation
+                and its resulting value.
+            </p>
+
+            <p>
+                Simple words mein, Promise ek object hai jo
+                future mein milne wale result ko represent karta hai.
+            </p>
+
+            <p class="note">
+                Promises ki help se hum asynchronous operations
+                ko handle kar sakte hain aur callback hell ko
+                reduce kar sakte hain.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Three States of a Promise</h2>
+
+            <div class="state pending">
+                <h3>1. Pending</h3>
+                Promise ka result abhi available nahi hai.
+            </div>
+
+            <div class="state fulfilled">
+                <h3>2. Fulfilled</h3>
+                Promise successfully complete ho gaya hai.
+                Iske paas ek result value hai.
+            </div>
+
+            <div class="state rejected">
+                <h3>3. Rejected</h3>
+                Promise fail ho gaya hai aur uske paas
+                failure ka reason hai.
+            </div>
+
+            <p class="note">
+                Promise fulfilled ya rejected hone ke baad
+                settled kehlata hai.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Creating a Promise</h2>
+
+            <pre><code>const promise = new Promise((resolve, reject) => {
+    const success = true;
+
+    if (success) {
+        resolve("Data saved successfully");
+    } else {
+        reject("Failed to save data");
+    }
+});</code></pre>
+
+            <ul>
+                <li>
+                    <span class="highlight">resolve()</span>
+                    — Promise ko result value ke saath resolve karta hai.
+                </li>
+                <li>
+                    <span class="highlight">reject()</span>
+                    — Promise ko failure reason ke saath reject karta hai.
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Handling a Promise</h2>
+
+            <h3>then()</h3>
+
+            <p>
+                Promise fulfill hone par result handle karta hai.
+            </p>
+
+            <h3>catch()</h3>
+
+            <p>
+                Promise chain mein rejection ya thrown error
+                ko handle karta hai.
+            </p>
+
+            <h3>finally()</h3>
+
+            <p>
+                Promise settle hone par cleanup jaise kaam ke liye
+                run hota hai, chahe success ho ya failure.
+            </p>
+
+            <pre><code>promise
+    .then((value) => {
+        console.log(value);
+    })
+    .catch((error) => {
+        console.log(error);
+    })
+    .finally(() => {
+        console.log("Operation finished");
+    });</code></pre>
+        </section>
+
+        <section class="card">
+            <h2>Asynchronous Promise Example</h2>
+
+            <pre><code>function saveToDb(data) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const success = true;
+
+            if (success) {
+                resolve(data + " saved");
+            } else {
+                reject("Database error");
+            }
+        }, 1000);
+    });
+}
+
+saveToDb("Hello Pushkar")
+    .then((message) => {
+        console.log(message);
+    })
+    .catch((error) => {
+        console.log(error);
+    });</code></pre>
+
+            <h3>Output</h3>
+
+            <pre><code>Hello Pushkar saved</code></pre>
+
+            <p class="note">
+                Is example mein 1 second ke baad simulated
+                database operation complete hota hai.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Promise Chaining</h2>
+
+            <p>
+                Ek Promise ke result ko next
+                <code>.then()</code> mein pass kar sakte hain.
+            </p>
+
+            <pre><code>Promise.resolve(10)
+    .then((number) => {
+        return number * 2;
+    })
+    .then((number) => {
+        return number + 5;
+    })
+    .then((result) => {
+        console.log(result);
+    });</code></pre>
+
+            <h3>Output</h3>
+
+            <pre><code>25</code></pre>
+        </section>
+
+        <section class="card">
+            <h2>Key Points</h2>
+
+            <ul>
+                <li>A Promise has three states.</li>
+                <li>Pending, Fulfilled and Rejected.</li>
+                <li><code>.then()</code> handles fulfillment.</li>
+                <li><code>.catch()</code> handles rejection.</li>
+                <li><code>.finally()</code> runs after settlement.</li>
+                <li>Promises help reduce deeply nested callbacks.</li>
+                <li>Async/await uses Promises internally.</li>
+            </ul>
+        </section>
+
+        <footer>
+            JavaScript Notes • Promises
+        </footer>
+
+    </main>
+
     <script src="Promises.js"></script>
 </body>
 </html>
